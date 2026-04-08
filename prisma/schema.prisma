@@ -31,10 +31,19 @@ enum Condition {
   poor
 }
 
+enum Category {
+  office
+  kitchen
+  clothing
+  electronics
+  other
+}
+
 model Stuff {
   id        Int       @id @default(autoincrement())
   name      String
   quantity  Int
   condition Condition @default(good)
   owner     String
+  category  Category  @default(other)
 }

@@ -1,12 +1,10 @@
 import { Col, Container, Row, Table } from 'react-bootstrap';
-import { prisma } from '@/lib/prisma';
 import StuffItem from '@/components/StuffItem';
+import { prisma } from '@/lib/prisma';
 import { loggedInProtectedPage } from '@/lib/page-protection';
 import { auth } from '@/lib/auth';
 
-/** Render a list of stuff for the logged in user. */
 const ListPage = async () => {
-  // Protect the page, only logged in users can access it.
   const session = await auth();
   loggedInProtectedPage(
     session as {
@@ -15,11 +13,9 @@ const ListPage = async () => {
   );
   const owner = (session && session.user && session.user.email) || '';
   const stuff = await prisma.stuff.findMany({
-    where: {
-      owner,
-    },
+    where: { owner },
   });
-  // console.log(stuff);
+
   return (
     <main>
       <Container id="list" fluid className="py-3">
@@ -32,12 +28,20 @@ const ListPage = async () => {
                   <th>Name</th>
                   <th>Quantity</th>
                   <th>Condition</th>
+                  <th>Category</th>
                   <th>Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {stuff.map((item) => (
-                  <StuffItem key={item.id} {...item} />
+                  <StuffItem
+                    key={item.id}
+                    id={item.id}
+                    name={item.name}
+                    quantity={item.quantity}
+                    condition={item.condition}
+                    category={(item as unknown as { category: string }).category}
+                  />
                 ))}
               </tbody>
             </Table>

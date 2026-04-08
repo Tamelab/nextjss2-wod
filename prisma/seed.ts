@@ -33,6 +33,7 @@ async function main() {
         name: data.name,
         quantity: data.quantity,
         owner: data.owner,
+        category: data.category,
         condition,
       },
     });

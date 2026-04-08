@@ -1,14 +1,28 @@
-import { Stuff } from '@prisma/client';
+import Link from 'next/link';
 
-/* Renders a single row in the List Stuff table. See list/page.tsx. */
-const StuffItemAdmin = ({ name, quantity, condition, owner, id }: Stuff) => (
+const StuffItemAdmin = ({
+  id,
+  name,
+  quantity,
+  condition,
+  category,
+  owner,
+}: {
+  id: number;
+  name: string;
+  quantity: number;
+  condition: string;
+  category: string;
+  owner: string;
+}) => (
   <tr>
     <td>{name}</td>
     <td>{quantity}</td>
     <td>{condition}</td>
+    <td>{category}</td>
     <td>{owner}</td>
     <td>
-      <a href={`/edit/${id}`}>Edit</a>
+      <Link href={`/edit/${id}`}>Edit</Link>
     </td>
   </tr>
 );

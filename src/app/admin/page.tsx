@@ -26,13 +26,22 @@ const AdminPage = async () => {
                   <th>Name</th>
                   <th>Quantity</th>
                   <th>Condition</th>
+                  <th>Category</th>
                   <th>Owner</th>
                   <th>Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {stuff.map((item) => (
-                  <StuffItemAdmin key={item.id} {...item} />
+                  <StuffItemAdmin
+                    key={item.id}
+                    id={item.id}
+                    name={item.name}
+                    quantity={item.quantity}
+                    condition={item.condition}
+                    category={(item as { category: string }).category}
+                    owner={item.owner}
+                  />
                 ))}
               </tbody>
             </Table>
